@@ -1,0 +1,48 @@
+name: Chocolatey pre-release native pilot
+on:
+  push:
+    branches: [verify-chocolatey-before-release]
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: arran4/pull-packager
+          ref: c2cc85771fb42df1e8824409c1d3259cbd7661e8
+          path: producer
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: producer/go.mod
+          cache-dependency-path: producer/go.sum
+      - name: Generate real recipes from published archives without uploading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp tests/chocolatey_pilot_test.go producer/chocolatey_pilot_test.go
+          export PILOT_OUTPUT="$RUNNER_TEMP/recipes"
+          (cd producer; go test -run '^TestChocolateyPilot$' -v .)
+          mkdir -p candidate
+          while IFS=$'\t' read -r asset path; do
+            mkdir -p "candidate/$(dirname "$path")"
+            cp "$PILOT_OUTPUT/$asset" "candidate/$path"
+          done < <(jq -r '.files[] | [.asset,.path] | @tsv' "$PILOT_OUTPUT/pull-packager-index.json")
+          test -s candidate/packages/pull-packager/pull-packager.nuspec
+          test -s candidate/packages/pull-packager/tools/chocolateyInstall.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: candidate
+          path: candidate/
+          if-no-files-found: error
+  verify:
+    needs: generate
+    uses: ./.github/workflows/verify.yml
+    with:
+      candidate: true
