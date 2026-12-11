@@ -1,15 +1,47 @@
-name: Verify package files (starter)
-on: workflow_dispatch
+name: Verify chocolatey packages
+on:
+  workflow_call:
+    inputs:
+      candidate:
+        type: boolean
+        default: false
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['packages/**', '.github/workflows/verify.yml']
+  pull_request:
+    branches: [main]
+    paths: ['packages/**', '.github/workflows/verify.yml']
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Check repository layout
-        run: test -d packages && test -f .pull-packaging.txtar
-      - name: List candidate package files
-        run: find packages -type f -print
-      - name: Native verification pending
-        run: echo 'See repository issue for native installation and publishing acceptance criteria.'
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        if: inputs.candidate
+        with:
+          name: candidate
+          path: candidate
+      - name: Select package tree
+        shell: bash
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          if [[ "$CANDIDATE" == true ]]; then
+            echo "PACKAGE_ROOT=candidate" >> "$GITHUB_ENV"
+          else
+            echo "PACKAGE_ROOT=." >> "$GITHUB_ENV"
+          fi
+      - name: Build Chocolatey packages
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($file in (Get-ChildItem "$env:PACKAGE_ROOT/packages" -Recurse -Filter '*.nuspec' -ErrorAction SilentlyContinue)) {
+            choco pack $file.FullName --outputdirectory "$env:RUNNER_TEMP"
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }

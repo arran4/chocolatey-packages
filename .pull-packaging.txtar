@@ -1,4 +1,4 @@
-Trusted source repositories. Add one owner/repo per line.
+Trusted upstream repositories. One owner/name per line.
+Documentation: https://arran4.github.io/pull-packager/
 -- sources.txt --
-# arran4/gocdm
-# arran4/flutter_google_datastore
+# owner/application

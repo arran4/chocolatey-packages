@@ -1,6 +1,6 @@
 # chocolatey-packages
 
-**Bootstrap only — unverified; scheduled CI gated; no publication enabled.**
+**Candidate verification only; native publication not enabled.**
 
 Chocolatey package recipe collection. Each packages/<id>/ directory contains a nuspec and tools/chocolateyInstall.ps1 (and uninstall script if needed). choco pack produces a .nupkg; validate via local source before publishing. Git is not itself a Chocolatey feed.
 
@@ -10,4 +10,4 @@ The manual Pull workflow uses [Pull Packager](https://github.com/arran4/pull-pac
 
 ## Verification
 
-Manual Verify workflow is a starter; native end-to-end verification and publication are tracked in Issues. The pull job is gated while private. Once public and verified, set repository Actions variable PULL_PACKAGER_ENABLED=true to activate daily 19:00 UTC (05:00 AEST / 06:00 AEDT) pulls. Manual verification remains available.
+Manual verification and package changes on main or PRs run the native validation workflow. The pull workflow stages and verifies candidates using a read-only token. Chocolatey packs supplied nuspec recipes. A real feed and native installation verification are separate. Scheduled jobs are gated while private and until PULL_PACKAGER_ENABLED=true. No publication is enabled.
