@@ -37,11 +37,27 @@ jobs:
           else
             echo "PACKAGE_ROOT=." >> "$GITHUB_ENV"
           fi
-      - name: Build Chocolatey packages
+      - name: Pack and install Chocolatey packages from local source
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          foreach ($file in (Get-ChildItem "$env:PACKAGE_ROOT/packages" -Recurse -Filter '*.nuspec' -ErrorAction SilentlyContinue)) {
-            choco pack $file.FullName --outputdirectory "$env:RUNNER_TEMP"
+          $files = @(Get-ChildItem "$env:PACKAGE_ROOT/packages" -Recurse -Filter '*.nuspec' -ErrorAction SilentlyContinue)
+          if ($files.Count -eq 0) { Write-Host 'No package recipes to verify'; exit 0 }
+          $feed = Join-Path $env:RUNNER_TEMP 'local-choco-feed'
+          New-Item -ItemType Directory -Force $feed | Out-Null
+          foreach ($file in $files) {
+            [xml]$spec = Get-Content -Raw $file.FullName
+            $id = $spec.package.metadata.id
+            $version = $spec.package.metadata.version
+            Push-Location $file.DirectoryName
+            try {
+              choco pack $file.Name --outputdirectory "$feed"
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            } finally { Pop-Location }
+            choco install $id --version $version --source "$feed" --yes --no-progress
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            if ($id -eq 'pull-packager') {
+              & "$env:ChocolateyInstall/bin/pull-packager.exe" help
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
           }
