@@ -1,5 +1,7 @@
 # Arran's Chocolatey packages
 
+[Browse the searchable package catalogue](https://arran4.github.io/chocolatey-packages/). The catalogue documents these recipes; it does not host a package feed.
+
 Chocolatey recipes for Windows applications developed by Arran Ubels. Intended for general use and personal development environments.
 
 ## Status
