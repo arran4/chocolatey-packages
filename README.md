@@ -4,7 +4,7 @@ Chocolatey recipes for Windows applications developed by Arran Ubels. Intended f
 
 ## Status
 
-This collection is being prepared for its first published package. It is not yet a Chocolatey online source; the package recipes will download and checksum upstream executable archives rather than store those archives in Git.
+The first package, Pull Packager, has been published and installed successfully in native Windows CI. It is not yet a Chocolatey online source; the package recipes will download and checksum upstream executable archives rather than store those archives in Git.
 
 ## Get the package collection
 
@@ -15,16 +15,17 @@ git clone https://github.com/arran4/chocolatey-packages.git
 cd chocolatey-packages
 ```
 
-Browse [available recipes](packages/). Until recipes are published, use the individual application's upstream release downloads.
+Browse [available recipes](packages/). The [Pull Packager recipe](packages/pull-packager/) is available.
 
 ## Build a package and install from a local source
 
-Once a recipe is available, open an elevated PowerShell terminal, review the nuspec and tools scripts, and substitute the actual package directory and ID:
+Open an elevated PowerShell terminal and review the nuspec and tools scripts. For example:
 
 ```powershell
-cd packages\<package>
+cd packages\pull-packager
 choco pack
-choco install <package-id> --source . --yes
+choco install pull-packager --source . --yes
+pull-packager help
 ```
 
 The local source is the directory containing the generated .nupkg. No additional online package feed is needed for this method.
@@ -39,4 +40,4 @@ See [update releases](https://github.com/arran4/chocolatey-packages/releases), [
 
 ## Maintainers
 
-[Pull Packager](https://arran4.github.io/pull-packager/) retrieves recipes and will build and install them in a disposable Windows environment before publishing. An online NuGet-compatible feed is not yet configured.
+[Pull Packager](https://arran4.github.io/pull-packager/) retrieves recipes and builds and installs them in a disposable Windows environment before publishing. An online NuGet-compatible feed is not yet configured.
