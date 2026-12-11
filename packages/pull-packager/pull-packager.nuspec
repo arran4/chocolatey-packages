@@ -1,15 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>pull-packager</id>
-    <version>0.0.9</version>
+    <version>0.0.14</version>
     <title>pull-packager</title>
     <authors>arran4/pull-packager</authors>
     <description>Release and pull package definitions</description>
     <projectUrl>https://arran4.github.io/pull-packager/</projectUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <dependencies>
+      <dependency id="gh"></dependency>
+    </dependencies>
   </metadata>
   <files>
-    <file src="tools\**" target="tools" />
+    <file src="tools\**" target="tools"></file>
   </files>
 </package>
