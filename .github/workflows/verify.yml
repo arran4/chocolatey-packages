@@ -54,8 +54,15 @@ jobs:
               choco pack $file.Name --outputdirectory "$feed"
               if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             } finally { Pop-Location }
-            choco install $id --version $version --source "$feed" --yes --no-progress
+            $candidate = Join-Path $feed "$id.$version.nupkg"
+            $expectedHash = (Get-FileHash -Algorithm SHA256 $candidate).Hash
+            # The local candidate is first; the community feed supplies declared dependencies.
+            choco install $id --version $version --source "$feed;https://community.chocolatey.org/api/v2/" --yes --no-progress
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $installed = Join-Path $env:ChocolateyInstall "lib/$id/$id.nupkg"
+            if ((Get-FileHash -Algorithm SHA256 $installed).Hash -ne $expectedHash) {
+              throw "Installed package $id did not match the locally built candidate"
+            }
             if ($id -eq 'pull-packager') {
               & "$env:ChocolateyInstall/bin/pull-packager.exe" help
               if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
