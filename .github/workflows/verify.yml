@@ -45,6 +45,12 @@ jobs:
           if ($files.Count -eq 0) { Write-Host 'No package recipes to verify'; exit 0 }
           $feed = Join-Path $env:RUNNER_TEMP 'local-choco-feed'
           New-Item -ItemType Directory -Force $feed | Out-Null
+          $apps = @{
+            'flutter-google-datastore' = 'flutter_google_datastore.exe'
+            'mlocate-explorer' = 'mlocate_explorer.exe'
+            'lemmy-notify' = 'lemmy_notify.exe'
+            'send-to-linkwarden' = 'send_to_linkwarden.exe'
+          }
           foreach ($file in $files) {
             [xml]$spec = Get-Content -Raw $file.FullName
             $id = $spec.package.metadata.id
@@ -67,4 +73,25 @@ jobs:
               & "$env:ChocolateyInstall/bin/pull-packager.exe" help
               if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
             }
+            elseif ($id -eq 'mvcommon') {
+              & "$env:ChocolateyInstall/bin/mvcommon.exe" help
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+            elseif ($apps.ContainsKey($id)) {
+              $root = Join-Path $env:ChocolateyInstall "lib/$id/tools"
+              $exe = Join-Path $root $apps[$id]
+              if (-not (Test-Path $exe)) { throw "Missing installed GUI executable: $exe" }
+              if (-not (Test-Path (Join-Path $root 'flutter_windows.dll'))) { throw 'Missing Flutter DLL' }
+              $proc = Start-Process -FilePath $exe -WorkingDirectory $root -PassThru
+              try {
+                Start-Sleep -Seconds 5
+                $proc.Refresh()
+                if ($proc.HasExited) { throw "GUI exited early: $($proc.ExitCode)" }
+              } finally {
+                if (-not $proc.HasExited) { Stop-Process -Id $proc.Id -Force }
+              }
+              choco uninstall $id --yes --no-progress
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            }
+            else { throw "No smoke policy for $id" }
           }
