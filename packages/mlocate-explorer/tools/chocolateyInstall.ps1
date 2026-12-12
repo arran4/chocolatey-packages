@@ -3,8 +3,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/mlocate_explorer/releases/download/v1.0.8/mlocate_explorer-windows.zip'
-    $checksum = 'e0b8546c1bc0471ec962f5c8b990e0bfeede8d4936d9331dca05f1139779fd3e'
+    $url = 'https://github.com/arran4/mlocate_explorer/releases/download/v1.0.9/mlocate_explorer-windows.zip'
+    $checksum = '1d500eedbf135e5ad67451e7e6bc6279520827b68b7954a3b6d945685bc8c450'
   }
   default { throw "Unsupported architecture: $arch" }
 }

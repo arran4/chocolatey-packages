@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>flutter-google-datastore</id>
-    <version>0.1.53</version>
+    <version>0.1.54</version>
     <title>Flutter Google Datastore</title>
     <authors>arran4/flutter_google_datastore</authors>
     <description>Browse and edit Google Cloud Datastore entities</description>

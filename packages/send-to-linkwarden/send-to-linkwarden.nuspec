@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>send-to-linkwarden</id>
+    <version>1.0.13</version>
+    <title>Send to Linkwarden</title>
+    <authors>arran4/send_to_linkwarden</authors>
+    <description>Send links to a Linkwarden server</description>
+    <projectUrl>https://arran4.github.io/send_to_linkwarden/</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>
