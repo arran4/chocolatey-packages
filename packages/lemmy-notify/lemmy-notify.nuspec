@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>lemmy-notify</id>
+    <version>0.0.6</version>
+    <title>Lemmy Notify</title>
+    <authors>arran4/lemmy_notify</authors>
+    <description>Desktop notifications for Lemmy</description>
+    <projectUrl>https://github.com/arran4/lemmy_notify</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>
