@@ -3,12 +3,12 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/pull-packager/releases/download/v0.0.14/pull-packager_0.0.14_windows_amd64.zip'
-    $checksum = 'ea986f1baeff5030f0de334ebec065769b77a5f775706b93f576588f7ed82adc'
+    $url = 'https://github.com/arran4/pull-packager/releases/download/v0.1.5/pull-packager_0.1.5_windows_amd64.zip'
+    $checksum = '8a93b1e39708621a8c781e83aa2384a329a79b85a57a40ebec13a35cdcd206c7'
   }
   'Arm64' {
-    $url = 'https://github.com/arran4/pull-packager/releases/download/v0.0.14/pull-packager_0.0.14_windows_arm64.zip'
-    $checksum = '5ef372536eb58a7e7d92388be94525d5c819a897ebafd16784fcd1d446841640'
+    $url = 'https://github.com/arran4/pull-packager/releases/download/v0.1.5/pull-packager_0.1.5_windows_arm64.zip'
+    $checksum = '34bea228b56fe71a344fa662c1a807ac5888cf217fabcc5364a95da88dde543c'
   }
   default { throw "Unsupported architecture: $arch" }
 }
@@ -16,3 +16,4 @@ Install-ChocolateyZipPackage -PackageName 'pull-packager' -Url $url -Checksum $c
 if (-not (Test-Path (Join-Path $toolsDir 'pull-packager.exe') -PathType Leaf)) {
   throw 'Expected executable missing from downloaded archive'
 }
+

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>flutter-google-datastore</id>
+    <version>0.1.52</version>
+    <title>Flutter Google Datastore</title>
+    <authors>arran4/flutter_google_datastore</authors>
+    <description>Browse and edit Google Cloud Datastore entities</description>
+    <projectUrl>https://github.com/arran4/flutter_google_datastore</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>
