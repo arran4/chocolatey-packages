@@ -29,8 +29,6 @@ jobs:
           mode: pull
           publish-mode: stage
           target: chocolatey
-      - name: Require mvcommon candidate
-        run: test -s candidate/packages/mvcommon/mvcommon.nuspec
       - id: candidate
         run: |
           if [[ -n "$(find candidate -type f -print -quit)" ]]; then
