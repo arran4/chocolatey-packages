@@ -3,12 +3,12 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/header/releases/download/v0.0.7/header_0.0.7_windows_amd64.zip'
-    $checksum = '26ae8c437c0ba8b5a4217b9ac6e208abb5ec2b5e71244ca6bdb4d205ac771599'
+    $url = 'https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_windows_amd64.zip'
+    $checksum = '78666a8a68780149780f93217e454dd524624de9ff7e7a745c2793d235f416ee'
   }
   'Arm64' {
-    $url = 'https://github.com/arran4/header/releases/download/v0.0.7/header_0.0.7_windows_arm64.zip'
-    $checksum = '43dcdb1f2a7d9d7130c83905c85b6540b387b0792859ff4d12d948f21f4dde72'
+    $url = 'https://github.com/arran4/header/releases/download/v0.0.8/header_0.0.8_windows_arm64.zip'
+    $checksum = 'b030ac42937e937568cbd641005a28284ee8caafddd8f1ef61c0343d9ec09226'
   }
   default { throw "Unsupported architecture: $arch" }
 }

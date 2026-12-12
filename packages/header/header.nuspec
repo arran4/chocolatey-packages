@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>header</id>
-    <version>0.0.7</version>
+    <version>0.0.8</version>
     <title>header</title>
     <authors>arran4/header</authors>
     <description>Go CLI and library for extracting, validating, editing and visualizing website metadata, including Open Graph, Twitter Cards, JSON-LD and App Links.</description>
