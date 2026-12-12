@@ -3,8 +3,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/flutter_google_datastore/releases/download/v0.1.52/flutter_google_datastore-0.1.52-windows.zip'
-    $checksum = 'f5608b2ac1637800262767e20b6eb0c7916cf1af2cf35336cd5db27d85d9c439'
+    $url = 'https://github.com/arran4/flutter_google_datastore/releases/download/v0.1.53/flutter_google_datastore-0.1.53-windows.zip'
+    $checksum = '15e1feb90b6fbb1b4623a9d40688823e6465b4345f38a9f0e91f1b8c302816ea'
   }
   default { throw "Unsupported architecture: $arch" }
 }

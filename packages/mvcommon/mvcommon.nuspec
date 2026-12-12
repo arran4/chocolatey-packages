@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>mvcommon</id>
+    <version>1.0.11</version>
+    <title>mvcommon</title>
+    <authors>arran4/mvcommon</authors>
+    <description>Tool for moving files into a folder where they have a common prefix</description>
+    <projectUrl>https://github.com/arran4/mvcommon</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>
