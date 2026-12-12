@@ -47,7 +47,7 @@ jobs:
       candidate: true
   publish:
     needs: [pull, verify]
-    if: ${{ always() && needs.pull.result == 'success' && (needs.verify.result == 'success' || needs.verify.result == 'failure') && github.ref == 'refs/heads/main' }}
+    if: ${{ always() && needs.pull.result == 'success' && (needs.verify.result == 'success' || needs.verify.result == 'failure') && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
