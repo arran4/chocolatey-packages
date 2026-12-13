@@ -3,12 +3,12 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/rntocase/releases/download/v0.3.4/rntocase_0.3.4_windows_amd64.zip'
-    $checksum = '1b8e6b4ade32b5856b3fefb6639c88b260b9ab690bd48cf8503c3bc364d412ce'
+    $url = 'https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_windows_amd64.zip'
+    $checksum = 'a5b8358003e41c93b9cf8502f556a3a8d4947cc17766fce4948ffadba81036fd'
   }
   'Arm64' {
-    $url = 'https://github.com/arran4/rntocase/releases/download/v0.3.4/rntocase_0.3.4_windows_arm64.zip'
-    $checksum = 'dc53a9068669c10e8ea915fdaed12bebdeb796aa4d2ad147a45a7c8fd27d0fb2'
+    $url = 'https://github.com/arran4/rntocase/releases/download/v0.3.5/rntocase_0.3.5_windows_arm64.zip'
+    $checksum = '1983b35c35caed5ee071fd8f2d7da0f705bc717c90d81f035e64506652119996'
   }
   default { throw "Unsupported architecture: $arch" }
 }
