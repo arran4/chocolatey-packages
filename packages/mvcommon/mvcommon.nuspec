@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>mvcommon</id>
-    <version>1.0.11</version>
+    <version>1.0.12</version>
     <title>mvcommon</title>
     <authors>arran4/mvcommon</authors>
     <description>Tool for moving files into a folder where they have a common prefix</description>
