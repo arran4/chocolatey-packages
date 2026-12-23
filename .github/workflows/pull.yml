@@ -39,6 +39,7 @@ jobs:
         with:
           name: candidate
           path: candidate/
+          retention-days: 1
   verify:
     needs: pull
     if: needs.pull.outputs.present == 'true'
