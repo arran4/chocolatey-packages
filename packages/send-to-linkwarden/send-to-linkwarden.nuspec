@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>send-to-linkwarden</id>
-    <version>1.0.13</version>
+    <version>1.0.14</version>
     <title>Send to Linkwarden</title>
     <authors>arran4/send_to_linkwarden</authors>
     <description>Send links to a Linkwarden server</description>

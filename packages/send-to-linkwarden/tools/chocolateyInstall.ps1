@@ -3,8 +3,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/send_to_linkwarden/releases/download/v1.0.13/send_to_linkwarden-1.0.13+352-windows.zip'
-    $checksum = '8d500807c82fd168fabcedc3e3c1eb27473caa95072c30e19fc86e80e72fffdc'
+    $url = 'https://github.com/arran4/send_to_linkwarden/releases/download/v1.0.14/send_to_linkwarden-1.0.14+379-windows.zip'
+    $checksum = '0948a777cf4b1d2bd7fc462bfea745f8d264277ce77f8695877c85ec92f4856e'
   }
   default { throw "Unsupported architecture: $arch" }
 }

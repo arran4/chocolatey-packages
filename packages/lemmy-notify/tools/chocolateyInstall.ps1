@@ -3,8 +3,8 @@ $toolsDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 switch ($arch) {
   'X64' {
-    $url = 'https://github.com/arran4/lemmy_notify/releases/download/v0.0.7/lemmy_notify-0.0.7+24-windows.zip'
-    $checksum = 'eaa96bf60ab8ba2f32e6ece8a478bff4dd54c6784aeaa73d3b027d3a1d663cd3'
+    $url = 'https://github.com/arran4/lemmy_notify/releases/download/v0.0.8/lemmy_notify-0.0.8+32-windows.zip'
+    $checksum = '722f520d88f2a77ea027ead1a675d8bfbbb90b0815c2831a5cb580d15957a6b3'
   }
   default { throw "Unsupported architecture: $arch" }
 }
