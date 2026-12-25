@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>gosubc</id>
+    <version>0.0.38</version>
+    <title>gosubc</title>
+    <authors>arran4/go-subcommand</authors>
+    <description>Generates dependencyless go command line argument subcommand system</description>
+    <projectUrl>https://arran4.github.io/go-subcommand/</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>

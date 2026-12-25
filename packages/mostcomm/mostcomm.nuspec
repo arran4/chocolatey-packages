@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>mostcomm</id>
+    <version>1.2.12</version>
+    <title>mostcomm</title>
+    <authors>arran4/mostcomm</authors>
+    <description>A cli utility for finding the most common and sorting by length, lines-sets in a text file</description>
+    <projectUrl>https://github.com/arran4/mostcomm</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>
