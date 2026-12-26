@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>directorygrouperbysize</id>
+    <version>1.0.4</version>
+    <title>directoryGrouperBySize</title>
+    <authors>arran4/directoryGrouperBySize</authors>
+    <description>Group directory listings into sets that fit fixed-size storage</description>
+    <projectUrl>https://github.com/arran4/directoryGrouperBySize</projectUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools"></file>
+  </files>
+</package>
