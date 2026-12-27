@@ -2,11 +2,11 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>g2</id>
-    <version>0.0.114</version>
+    <version>0.0.115</version>
     <title>g2</title>
     <authors>arran4/g2</authors>
     <description>g2 Gentoo Tools</description>
-    <projectUrl>https://pkg.go.dev/github.com/arran4/g2</projectUrl>
+    <projectUrl>https://arran4.github.io/g2/</projectUrl>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
   </metadata>
   <files>
