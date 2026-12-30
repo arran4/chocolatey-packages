@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>gosubc</id>
-    <version>0.0.38</version>
+    <version>0.0.39</version>
     <title>gosubc</title>
     <authors>arran4/go-subcommand</authors>
     <description>Generates dependencyless go command line argument subcommand system</description>
